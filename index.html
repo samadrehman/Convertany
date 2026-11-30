@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Toolkit - Browser Based</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FFmpeg engine is vendored locally: the worker cannot be loaded cross-origin from a CDN -->
+    <script src="vendor/ffmpeg.js"></script>
+    <script src="vendor/util.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Video Toolkit</h1>
+            <p class="subtitle">All processing happens in your browser — nothing is uploaded to a server</p>
+        </header>
+
+        <!-- Fatal error: lives outside #mainContent so it is visible during startup -->
+        <div id="fatalError" class="error-section" style="display: none;">
+            <p>❌ <span id="fatalErrorMessage"></span></p>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="spinner"></div>
+            <p>Loading FFmpeg engine...</p>
+            <small>Preparing the engine — first load takes a few seconds</small>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Tool Selection -->
+            <div class="tools-grid">
+                <button class="tool-card" data-tool="compress">
+                    <div class="icon">📦</div>
+                    <h3>Compress Video</h3>
+                    <p>Reduce file size for sharing</p>
+                </button>
+
+                <button class="tool-card" data-tool="mp3">
+                    <div class="icon">🎵</div>
+                    <h3>MP4 to MP3</h3>
+                    <p>Extract audio from video</p>
+                </button>
+
+                <button class="tool-card" data-tool="trim">
+                    <div class="icon">✂️</div>
+                    <h3>Trim Video</h3>
+                    <p>Cut specific segments</p>
+                </button>
+
+                <button class="tool-card" data-tool="mute">
+                    <div class="icon">🔇</div>
+                    <h3>Mute Video</h3>
+                    <p>Remove audio track</p>
+                </button>
+
+                <button class="tool-card" data-tool="convert">
+                    <div class="icon">🔄</div>
+                    <h3>Convert Format</h3>
+                    <p>MOV, WebM, MP4 conversion</p>
+                </button>
+
+                <button class="tool-card" data-tool="gif">
+                    <div class="icon">🎞️</div>
+                    <h3>Video to GIF</h3>
+                    <p>Create animated GIFs</p>
+                </button>
+
+                <button class="tool-card" data-tool="merge">
+                    <div class="icon">🔗</div>
+                    <h3>Merge Videos</h3>
+                    <p>Join multiple videos</p>
+                </button>
+
+                <button class="tool-card" data-tool="rotate">
+                    <div class="icon">🔃</div>
+                    <h3>Rotate Video</h3>
+                    <p>Fix orientation</p>
+                </button>
+
+                <button class="tool-card" data-tool="addaudio">
+                    <div class="icon">🎶</div>
+                    <h3>Add Audio</h3>
+                    <p>Add music to video</p>
+                </button>
+            </div>
+
+            <!-- Tool Interface -->
+            <div id="toolInterface" class="tool-interface" style="display: none;">
+                <button class="back-btn" id="backBtn">← Back to Tools</button>
+
+                <h2 id="toolTitle"></h2>
+
+                <!-- File Upload Section -->
+                <div class="upload-section">
+                    <label class="file-upload">
+                        <input type="file" id="videoFile" accept="video/*">
+                        <span class="upload-text">📁 Click to select video file</span>
+                    </label>
+
+                    <!-- Additional file upload for merge and add audio -->
+                    <div id="additionalUpload" style="display: none;">
+                        <label class="file-upload">
+                            <input type="file" id="additionalFile" accept="video/*">
+                            <span class="upload-text" id="additionalUploadText">📁 Select additional file</span>
+                        </label>
+                    </div>
+
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <p><strong>Selected:</strong> <span id="fileName"></span></p>
+                        <p><strong>Size:</strong> <span id="fileSize"></span></p>
+                    </div>
+                </div>
+
+                <!-- Tool-specific Options -->
+                <div id="toolOptions" class="tool-options"></div>
+
+                <!-- Progress Bar -->
+                <div id="progressSection" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText">Processing...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section" style="display: none;">
+                    <h3>✅ Processing Complete!</h3>
+                    <div id="resultInfo"></div>
+                    <a id="downloadBtn" class="download-btn" download>⬇️ Download Result</a>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorSection" class="error-section" style="display: none;">
+                    <p>❌ <span id="errorMessage"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
