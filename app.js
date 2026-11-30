@@ -3,9 +3,12 @@
    Requires being served over http:// (not file://).
    ============================================================ */
 
-// Absolute URL to the vendored core. Must be absolute because the FFmpeg worker
-// resolves these relative to its own script, not to the page.
-const CORE_BASE = new URL('vendor/', document.baseURI || location.href).href;
+// Absolute URL to the vendored core. Derived from this script's own URL so it
+// resolves correctly on sub-pages like /compress-video/ as well as the root.
+const CORE_BASE = new URL(
+    'vendor/',
+    (document.currentScript && document.currentScript.src) || document.baseURI
+).href;
 
 let ffmpeg = null;
 let currentTool = null;
@@ -714,4 +717,9 @@ document.getElementById('toolOptions').addEventListener('input', (event) => {
     }
 });
 
-window.addEventListener('load', initFFmpeg);
+// Open the tool this page is dedicated to, if any, once the engine is ready.
+window.addEventListener('load', async () => {
+    await initFFmpeg();
+    const preset = document.body.dataset.tool;
+    if (preset && TOOL_TITLES[preset]) selectTool(preset);
+});

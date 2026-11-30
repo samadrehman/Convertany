@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Converter — MOV to MP4 and WebM, Free & No Upload</title>
+    <meta name="description" content="Convert between MP4, MOV and WebM in your browser. MP4 and MOV are remuxed without quality loss. Free, no watermark, no upload.">
+    <link rel="canonical" href="https://samadrehman.github.io/Convertany/convert-video/">
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Samad Ur Rehman">
+    <meta name="theme-color" content="#5457e5">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Video Toolkit">
+    <meta property="og:title" content="Video Converter — MOV to MP4 and WebM, Free & No Upload">
+    <meta property="og:description" content="Convert between MP4, MOV and WebM in your browser. MP4 and MOV are remuxed without quality loss. Free, no watermark, no upload.">
+    <meta property="og:url" content="https://samadrehman.github.io/Convertany/convert-video/">
+    <meta property="og:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Video Converter — MOV to MP4 and WebM, Free & No Upload">
+    <meta name="twitter:description" content="Convert between MP4, MOV and WebM in your browser. MP4 and MOV are remuxed without quality loss. Free, no watermark, no upload.">
+    <meta name="twitter:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- FFmpeg engine is vendored locally: the worker cannot be loaded cross-origin from a CDN -->
+    <script src="../vendor/ffmpeg.js"></script>
+    <script src="../vendor/util.js"></script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebApplication",
+                    "name": "Convert Format — Video Toolkit",
+                    "url": "https://samadrehman.github.io/Convertany/convert-video/",
+                    "description": "Convert between MP4, MOV and WebM in your browser. MP4 and MOV are remuxed without quality loss. Free, no watermark, no upload.",
+                    "applicationCategory": "MultimediaApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "browserRequirements": "Requires JavaScript and WebAssembly",
+                    "isAccessibleForFree": true,
+                    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                    "author": { "@type": "Person", "name": "Samad Ur Rehman", "email": "samadrehman550@gmail.com" }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://samadrehman.github.io/Convertany/" },
+                        { "@type": "ListItem", "position": 2, "name": "Convert Format", "item": "https://samadrehman.github.io/Convertany/convert-video/" }
+                    ]
+                }
+            ]
+        }
+    </script>
+</head>
+<body data-tool="convert">
+    <div class="container">
+        <nav class="site-nav">
+            <a href="../">All tools</a>
+            <a href="../privacy/">Privacy</a>
+        </nav>
+
+        <header>
+            <h1>Convert Video Online — MP4, MOV and WebM</h1>
+            <p class="subtitle">Change the container without touching the picture. MP4 and MOV are remuxed losslessly; WebM is re-encoded for browser-friendly playback.</p>
+        </header>
+
+        <!-- Fatal error: lives outside #mainContent so it is visible during startup -->
+        <div id="fatalError" class="error-section" style="display: none;">
+            <p>❌ <span id="fatalErrorMessage"></span></p>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="spinner"></div>
+            <p>Loading FFmpeg engine...</p>
+            <small>Preparing the engine — first load takes a few seconds</small>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Tool Selection -->
+            <div class="tools-grid">
+                <button class="tool-card" data-tool="compress">
+                    <div class="icon">📦</div>
+                    <h3>Compress Video</h3>
+                    <p>Reduce file size for WhatsApp, Instagram and email.</p>
+                </button>
+                <button class="tool-card" data-tool="mp3">
+                    <div class="icon">🎵</div>
+                    <h3>MP4 to MP3</h3>
+                    <p>Extract the audio track from any video.</p>
+                </button>
+                <button class="tool-card" data-tool="trim">
+                    <div class="icon">✂️</div>
+                    <h3>Trim Video</h3>
+                    <p>Cut the section you need, keep the quality.</p>
+                </button>
+                <button class="tool-card" data-tool="mute">
+                    <div class="icon">🔇</div>
+                    <h3>Mute Video</h3>
+                    <p>Remove the audio track, keep the picture.</p>
+                </button>
+                <button class="tool-card" data-tool="convert">
+                    <div class="icon">🔄</div>
+                    <h3>Convert Format</h3>
+                    <p>MP4, MOV and WebM conversion.</p>
+                </button>
+                <button class="tool-card" data-tool="gif">
+                    <div class="icon">🎞️</div>
+                    <h3>Video to GIF</h3>
+                    <p>Create a looping GIF from a clip.</p>
+                </button>
+                <button class="tool-card" data-tool="merge">
+                    <div class="icon">🔗</div>
+                    <h3>Merge Videos</h3>
+                    <p>Join two clips into one file.</p>
+                </button>
+                <button class="tool-card" data-tool="rotate">
+                    <div class="icon">🔃</div>
+                    <h3>Rotate Video</h3>
+                    <p>Fix a video that was filmed sideways.</p>
+                </button>
+                <button class="tool-card" data-tool="addaudio">
+                    <div class="icon">🎶</div>
+                    <h3>Add Audio</h3>
+                    <p>Add music or a voice-over to a video.</p>
+                </button>
+            </div>
+
+            <!-- Tool Interface -->
+            <div id="toolInterface" class="tool-interface" style="display: none;">
+                <button class="back-btn" id="backBtn">← Back to Tools</button>
+
+                <h2 id="toolTitle"></h2>
+
+                <!-- File Upload Section -->
+                <div class="upload-section">
+                    <label class="file-upload">
+                        <input type="file" id="videoFile" accept="video/*">
+                        <span class="upload-text">📁 Click to select video file</span>
+                    </label>
+
+                    <!-- Additional file upload for merge and add audio -->
+                    <div id="additionalUpload" style="display: none;">
+                        <label class="file-upload">
+                            <input type="file" id="additionalFile" accept="video/*">
+                            <span class="upload-text" id="additionalUploadText">📁 Select additional file</span>
+                        </label>
+                    </div>
+
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <p><strong>Selected:</strong> <span id="fileName"></span></p>
+                        <p><strong>Size:</strong> <span id="fileSize"></span></p>
+                    </div>
+                </div>
+
+                <!-- Tool-specific Options -->
+                <div id="toolOptions" class="tool-options"></div>
+
+                <!-- Progress Bar -->
+                <div id="progressSection" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText">Processing...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section" style="display: none;">
+                    <h3>✅ Processing Complete!</h3>
+                    <div id="resultInfo"></div>
+                    <a id="downloadBtn" class="download-btn" download>⬇️ Download Result</a>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorSection" class="error-section" style="display: none;">
+                    <p>❌ <span id="errorMessage"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <article class="page-content">
+            <h2>How it works</h2>
+            <ol class="steps">
+                    <li><strong>Pick your video</strong> — Any common input format.</li>
+                    <li><strong>Choose the target</strong> — MP4 for universal compatibility, MOV for Apple devices, WebM for the web.</li>
+                    <li><strong>Download</strong> — MP4 and MOV are usually instant because nothing is re-encoded.</li>
+            </ol>
+
+            <h2>Why use this tool</h2>
+            <ul>
+                    <li>MP4 and MOV conversion copies the streams, so there is no quality loss and no waiting.</li>
+                    <li>WebM output is re-encoded to VP8 with Opus audio so it plays in browsers.</li>
+                    <li>No watermark, no upload, no signup.</li>
+            </ul>
+
+            <h2>Good to know</h2>
+            <ul>
+                    <li>WebM has to be re-encoded, so it is noticeably slower than MP4 or MOV.</li>
+                    <li>If a codec cannot live in the target container, the tool retries automatically with a full re-encode.</li>
+                    <li>AVI and MKV are not offered; the browser has to be able to play back the result for you to check it.</li>
+            </ul>
+
+            <h2>Questions</h2>
+                <div class="faq-item">
+                    <h3>Will converting reduce quality?</h3>
+                    <p>For MP4 and MOV, no — the streams are copied. For WebM, yes, because VP8 has to re-encode the picture.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why is WebM so much slower?</h3>
+                    <p>VP8 is a software encoder running in WebAssembly inside your tab. There is no GPU to help it.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I convert to AVI or MKV?</h3>
+                    <p>Not with this tool. MP4, MOV and WebM cover almost every real use case.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Will a MOV file open on Windows?</h3>
+                    <p>Windows 10 and 11 handle MOV in most players, but MP4 is the safer choice if you are sending it to someone else.</p>
+                </div>
+        </article>
+
+        <section class="related">
+            <h2>Other free tools</h2>
+            <div class="related-grid">
+                    <a href="../compress-video/"><strong>Compress Video</strong><span>Reduce file size for WhatsApp, Instagram and email.</span></a>
+                    <a href="../mp4-to-mp3/"><strong>MP4 to MP3</strong><span>Extract the audio track from any video.</span></a>
+                    <a href="../trim-video/"><strong>Trim Video</strong><span>Cut the section you need, keep the quality.</span></a>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="${base}compress-video/">Compress Video</a>
+                <a href="${base}mp4-to-mp3/">MP4 to MP3</a>
+                <a href="${base}trim-video/">Trim Video</a>
+                <a href="${base}mute-video/">Mute Video</a>
+                <a href="${base}convert-video/">Convert Format</a>
+                <a href="${base}video-to-gif/">Video to GIF</a>
+                <a href="${base}merge-videos/">Merge Videos</a>
+                <a href="${base}rotate-video/">Rotate Video</a>
+                <a href="${base}add-audio/">Add Audio</a>
+            </div>
+            <p>Built by Samad Ur Rehman · <a href="mailto:samadrehman550@gmail.com">samadrehman550@gmail.com</a></p>
+            <p>100% free. No watermark, no signup, no upload — every file is processed in your browser.</p>
+        </footer>
+    </div>
+
+    <script src="../app.js"></script>
+</body>
+</html>

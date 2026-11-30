@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Music to Video Online Free — No Watermark</title>
+    <meta name="description" content="Add an MP3 or WAV track to a video in your browser. Free, no watermark, no upload. Video is copied, audio is encoded to AAC.">
+    <link rel="canonical" href="https://samadrehman.github.io/Convertany/add-audio/">
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Samad Ur Rehman">
+    <meta name="theme-color" content="#5457e5">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Video Toolkit">
+    <meta property="og:title" content="Add Music to Video Online Free — No Watermark">
+    <meta property="og:description" content="Add an MP3 or WAV track to a video in your browser. Free, no watermark, no upload. Video is copied, audio is encoded to AAC.">
+    <meta property="og:url" content="https://samadrehman.github.io/Convertany/add-audio/">
+    <meta property="og:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Add Music to Video Online Free — No Watermark">
+    <meta name="twitter:description" content="Add an MP3 or WAV track to a video in your browser. Free, no watermark, no upload. Video is copied, audio is encoded to AAC.">
+    <meta name="twitter:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- FFmpeg engine is vendored locally: the worker cannot be loaded cross-origin from a CDN -->
+    <script src="../vendor/ffmpeg.js"></script>
+    <script src="../vendor/util.js"></script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebApplication",
+                    "name": "Add Audio — Video Toolkit",
+                    "url": "https://samadrehman.github.io/Convertany/add-audio/",
+                    "description": "Add an MP3 or WAV track to a video in your browser. Free, no watermark, no upload. Video is copied, audio is encoded to AAC.",
+                    "applicationCategory": "MultimediaApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "browserRequirements": "Requires JavaScript and WebAssembly",
+                    "isAccessibleForFree": true,
+                    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                    "author": { "@type": "Person", "name": "Samad Ur Rehman", "email": "samadrehman550@gmail.com" }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://samadrehman.github.io/Convertany/" },
+                        { "@type": "ListItem", "position": 2, "name": "Add Audio", "item": "https://samadrehman.github.io/Convertany/add-audio/" }
+                    ]
+                }
+            ]
+        }
+    </script>
+</head>
+<body data-tool="addaudio">
+    <div class="container">
+        <nav class="site-nav">
+            <a href="../">All tools</a>
+            <a href="../privacy/">Privacy</a>
+        </nav>
+
+        <header>
+            <h1>Add Audio to a Video Online — Free, No Upload</h1>
+            <p class="subtitle">Put a music track or a voice-over onto a silent video. Any existing audio is replaced, and the picture is copied without re-encoding.</p>
+        </header>
+
+        <!-- Fatal error: lives outside #mainContent so it is visible during startup -->
+        <div id="fatalError" class="error-section" style="display: none;">
+            <p>❌ <span id="fatalErrorMessage"></span></p>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="spinner"></div>
+            <p>Loading FFmpeg engine...</p>
+            <small>Preparing the engine — first load takes a few seconds</small>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Tool Selection -->
+            <div class="tools-grid">
+                <button class="tool-card" data-tool="compress">
+                    <div class="icon">📦</div>
+                    <h3>Compress Video</h3>
+                    <p>Reduce file size for WhatsApp, Instagram and email.</p>
+                </button>
+                <button class="tool-card" data-tool="mp3">
+                    <div class="icon">🎵</div>
+                    <h3>MP4 to MP3</h3>
+                    <p>Extract the audio track from any video.</p>
+                </button>
+                <button class="tool-card" data-tool="trim">
+                    <div class="icon">✂️</div>
+                    <h3>Trim Video</h3>
+                    <p>Cut the section you need, keep the quality.</p>
+                </button>
+                <button class="tool-card" data-tool="mute">
+                    <div class="icon">🔇</div>
+                    <h3>Mute Video</h3>
+                    <p>Remove the audio track, keep the picture.</p>
+                </button>
+                <button class="tool-card" data-tool="convert">
+                    <div class="icon">🔄</div>
+                    <h3>Convert Format</h3>
+                    <p>MP4, MOV and WebM conversion.</p>
+                </button>
+                <button class="tool-card" data-tool="gif">
+                    <div class="icon">🎞️</div>
+                    <h3>Video to GIF</h3>
+                    <p>Create a looping GIF from a clip.</p>
+                </button>
+                <button class="tool-card" data-tool="merge">
+                    <div class="icon">🔗</div>
+                    <h3>Merge Videos</h3>
+                    <p>Join two clips into one file.</p>
+                </button>
+                <button class="tool-card" data-tool="rotate">
+                    <div class="icon">🔃</div>
+                    <h3>Rotate Video</h3>
+                    <p>Fix a video that was filmed sideways.</p>
+                </button>
+                <button class="tool-card" data-tool="addaudio">
+                    <div class="icon">🎶</div>
+                    <h3>Add Audio</h3>
+                    <p>Add music or a voice-over to a video.</p>
+                </button>
+            </div>
+
+            <!-- Tool Interface -->
+            <div id="toolInterface" class="tool-interface" style="display: none;">
+                <button class="back-btn" id="backBtn">← Back to Tools</button>
+
+                <h2 id="toolTitle"></h2>
+
+                <!-- File Upload Section -->
+                <div class="upload-section">
+                    <label class="file-upload">
+                        <input type="file" id="videoFile" accept="video/*">
+                        <span class="upload-text">📁 Click to select video file</span>
+                    </label>
+
+                    <!-- Additional file upload for merge and add audio -->
+                    <div id="additionalUpload" style="display: none;">
+                        <label class="file-upload">
+                            <input type="file" id="additionalFile" accept="video/*">
+                            <span class="upload-text" id="additionalUploadText">📁 Select additional file</span>
+                        </label>
+                    </div>
+
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <p><strong>Selected:</strong> <span id="fileName"></span></p>
+                        <p><strong>Size:</strong> <span id="fileSize"></span></p>
+                    </div>
+                </div>
+
+                <!-- Tool-specific Options -->
+                <div id="toolOptions" class="tool-options"></div>
+
+                <!-- Progress Bar -->
+                <div id="progressSection" class="progress-section" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText">Processing...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section" style="display: none;">
+                    <h3>✅ Processing Complete!</h3>
+                    <div id="resultInfo"></div>
+                    <a id="downloadBtn" class="download-btn" download>⬇️ Download Result</a>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorSection" class="error-section" style="display: none;">
+                    <p>❌ <span id="errorMessage"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <article class="page-content">
+            <h2>How it works</h2>
+            <ol class="steps">
+                    <li><strong>Pick the video</strong> — The picture is copied as-is.</li>
+                    <li><strong>Pick the audio</strong> — MP3, WAV, M4A and most common audio files work.</li>
+                    <li><strong>Download</strong> — One MP4 with your new audio track.</li>
+            </ol>
+
+            <h2>Why use this tool</h2>
+            <ul>
+                    <li>The video stream is copied, so the picture loses nothing.</li>
+                    <li>No watermark, no upload and no account.</li>
+                    <li>Audio is encoded to AAC, which plays everywhere.</li>
+            </ul>
+
+            <h2>Good to know</h2>
+            <ul>
+                    <li>The output length follows the shorter of the two files. A 30-second song on a 2-minute clip gives a 30-second video.</li>
+                    <li>Audio is not looped to fill a longer video.</li>
+                    <li>The original audio track is replaced, not mixed.</li>
+            </ul>
+
+            <h2>Questions</h2>
+                <div class="faq-item">
+                    <h3>Can I keep the original audio too?</h3>
+                    <p>No. This tool replaces the track. Mixing would need a multi-track editor.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Will the music loop if it is shorter than the video?</h3>
+                    <p>No. The result is cut to the shorter file.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Which audio formats work?</h3>
+                    <p>MP3, WAV, M4A, AAC and OGG are all fine.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does it reduce video quality?</h3>
+                    <p>No. The video stream is copied without re-encoding.</p>
+                </div>
+        </article>
+
+        <section class="related">
+            <h2>Other free tools</h2>
+            <div class="related-grid">
+                    <a href="../compress-video/"><strong>Compress Video</strong><span>Reduce file size for WhatsApp, Instagram and email.</span></a>
+                    <a href="../mp4-to-mp3/"><strong>MP4 to MP3</strong><span>Extract the audio track from any video.</span></a>
+                    <a href="../trim-video/"><strong>Trim Video</strong><span>Cut the section you need, keep the quality.</span></a>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="${base}compress-video/">Compress Video</a>
+                <a href="${base}mp4-to-mp3/">MP4 to MP3</a>
+                <a href="${base}trim-video/">Trim Video</a>
+                <a href="${base}mute-video/">Mute Video</a>
+                <a href="${base}convert-video/">Convert Format</a>
+                <a href="${base}video-to-gif/">Video to GIF</a>
+                <a href="${base}merge-videos/">Merge Videos</a>
+                <a href="${base}rotate-video/">Rotate Video</a>
+                <a href="${base}add-audio/">Add Audio</a>
+            </div>
+            <p>Built by Samad Ur Rehman · <a href="mailto:samadrehman550@gmail.com">samadrehman550@gmail.com</a></p>
+            <p>100% free. No watermark, no signup, no upload — every file is processed in your browser.</p>
+        </footer>
+    </div>
+
+    <script src="../app.js"></script>
+</body>
+</html>

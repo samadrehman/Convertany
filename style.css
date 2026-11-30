@@ -94,16 +94,20 @@ body {
 
 header {
     text-align: center;
-    padding: 64px 8px 40px;
+    padding: 40px 8px 40px;
 }
 
 header h1 {
-    font-size: clamp(2rem, 4.2vw, 2.75rem);
+    font-size: clamp(1.85rem, 3.8vw, 2.55rem);
     font-weight: 700;
     letter-spacing: -0.035em;
-    line-height: 1.15;
+    line-height: 1.18;
     color: var(--text);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    text-wrap: balance;
+    max-width: 26ch;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .subtitle {
@@ -651,6 +655,224 @@ input[type="range"]::-moz-range-track {
 
 .info-box p + p {
     margin-top: 6px;
+}
+
+/* ------------------------------------------------------------
+   Site navigation
+   ------------------------------------------------------------ */
+
+.site-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 22px 0 0;
+}
+
+.site-nav a {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 0.16s ease;
+}
+
+.site-nav a:hover {
+    color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+   Long-form content
+   ------------------------------------------------------------ */
+
+.page-content {
+    max-width: 780px;
+    margin: 56px auto 0;
+}
+
+.page-content h2 {
+    font-size: 1.3rem;
+    font-weight: 680;
+    letter-spacing: -0.022em;
+    color: var(--text);
+    margin: 40px 0 12px;
+}
+
+.page-content h2:first-child {
+    margin-top: 0;
+}
+
+.page-content p {
+    color: var(--text-muted);
+    line-height: 1.72;
+    margin-bottom: 14px;
+}
+
+.page-content ul {
+    margin: 0 0 16px 20px;
+    color: var(--text-muted);
+    line-height: 1.72;
+}
+
+.page-content li {
+    margin-bottom: 9px;
+}
+
+.page-content strong {
+    color: var(--text-soft);
+    font-weight: 620;
+}
+
+.page-content a {
+    color: var(--accent);
+}
+
+.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.faq-item {
+    border-top: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-item h3 {
+    font-size: 0.98rem;
+    font-weight: 650;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.faq-item p {
+    margin: 0;
+}
+
+/* ------------------------------------------------------------
+   Related tools
+   ------------------------------------------------------------ */
+
+.related {
+    max-width: 980px;
+    margin: 60px auto 0;
+}
+
+.related h2 {
+    font-size: 1.15rem;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.related-grid a {
+    display: block;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.related-grid a:hover {
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.related-grid strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.related-grid span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+
+.site-footer {
+    max-width: 980px;
+    margin: 64px auto 0;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.site-footer p + p {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: #8a90a3;
 }
 
 /* ------------------------------------------------------------

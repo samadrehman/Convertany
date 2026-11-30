@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Video Toolkit</title>
+    <meta name="description" content="Video Toolkit processes every file inside your browser. Nothing is uploaded, stored or shared. No accounts, no cookies, no tracking.">
+    <link rel="canonical" href="https://samadrehman.github.io/Convertany/privacy/">
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Samad Ur Rehman">
+    <meta name="theme-color" content="#5457e5">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Video Toolkit">
+    <meta property="og:title" content="Privacy Policy — Video Toolkit">
+    <meta property="og:description" content="Video Toolkit processes every file inside your browser. Nothing is uploaded, stored or shared. No accounts, no cookies, no tracking.">
+    <meta property="og:url" content="https://samadrehman.github.io/Convertany/privacy/">
+    <meta property="og:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy — Video Toolkit">
+    <meta name="twitter:description" content="Video Toolkit processes every file inside your browser. Nothing is uploaded, stored or shared. No accounts, no cookies, no tracking.">
+    <meta name="twitter:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- FFmpeg engine is vendored locally: the worker cannot be loaded cross-origin from a CDN -->
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://samadrehman.github.io/Convertany/#website",
+                    "url": "https://samadrehman.github.io/Convertany/",
+                    "name": "Video Toolkit",
+                    "description": "Compress, trim, convert, mute, merge and rotate videos in your browser. Free, no signup, no watermark, and your files never leave your device.",
+                    "inLanguage": "en"
+                },
+                {
+                    "@type": "WebApplication",
+                    "name": "Video Toolkit",
+                    "url": "https://samadrehman.github.io/Convertany/",
+                    "applicationCategory": "MultimediaApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "browserRequirements": "Requires JavaScript and WebAssembly",
+                    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                    "author": { "@type": "Person", "name": "Samad Ur Rehman", "email": "samadrehman550@gmail.com" }
+                }
+            ]
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="site-nav">
+            <a href="../">All tools</a>
+            <a href="../privacy/">Privacy</a>
+        </nav>
+
+        <header>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">No accounts, no cookies, no tracking — and your files never leave your device.</p>
+        </header>
+
+        <!-- Fatal error: lives outside #mainContent so it is visible during startup -->
+        <div id="fatalError" class="error-section" style="display: none;">
+            <p>❌ <span id="fatalErrorMessage"></span></p>
+        </div>
+
+        <article class="page-content">
+            <h2>The short version</h2>
+            <p>This site does not collect, store or transmit your files. There is no account system, no database and no server-side processing. Every video and audio file you open is read by your own browser and processed on your own device.</p>
+
+            <h2>What happens to your files</h2>
+            <p>When you select a file, the browser reads it from your disk into memory. FFmpeg, compiled to WebAssembly, processes it inside the tab, and the result is offered back to you as a download. At no point is the file sent over the network. Closing or reloading the tab discards everything.</p>
+
+            <h2>Cookies and tracking</h2>
+            <p>This site currently sets no cookies and runs no analytics or advertising scripts. The engine is served from this same domain rather than a third-party CDN, so loading a page makes no third-party requests.</p>
+
+            <h2>Hosting</h2>
+            <p>The site is served as static files by GitHub Pages. As with any web host, GitHub's servers see the usual request metadata (IP address, browser type) when you load a page. That is ordinary web server logging and is outside this project's control.</p>
+
+            <h2>Contact</h2>
+            <p>Questions about this policy can go to <a href="mailto:samadrehman550@gmail.com">samadrehman550@gmail.com</a>.</p>
+        </article>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="${base}compress-video/">Compress Video</a>
+                <a href="${base}mp4-to-mp3/">MP4 to MP3</a>
+                <a href="${base}trim-video/">Trim Video</a>
+                <a href="${base}mute-video/">Mute Video</a>
+                <a href="${base}convert-video/">Convert Format</a>
+                <a href="${base}video-to-gif/">Video to GIF</a>
+                <a href="${base}merge-videos/">Merge Videos</a>
+                <a href="${base}rotate-video/">Rotate Video</a>
+                <a href="${base}add-audio/">Add Audio</a>
+            </div>
+            <p>Built by Samad Ur Rehman · <a href="mailto:samadrehman550@gmail.com">samadrehman550@gmail.com</a></p>
+            <p>100% free. No watermark, no signup, no upload — every file is processed in your browser.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

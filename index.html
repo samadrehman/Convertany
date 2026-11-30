@@ -3,17 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Toolkit - Browser Based</title>
+    <title>Video Toolkit — 9 Free Video Tools That Never Upload Your Files</title>
+    <meta name="description" content="Compress, trim, convert, mute, merge and rotate videos in your browser. Free, no signup, no watermark, and your files never leave your device.">
+    <link rel="canonical" href="https://samadrehman.github.io/Convertany/">
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Samad Ur Rehman">
+    <meta name="theme-color" content="#5457e5">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Video Toolkit">
+    <meta property="og:title" content="Video Toolkit — 9 Free Video Tools That Never Upload Your Files">
+    <meta property="og:description" content="Compress, trim, convert, mute, merge and rotate videos in your browser. Free, no signup, no watermark, and your files never leave your device.">
+    <meta property="og:url" content="https://samadrehman.github.io/Convertany/">
+    <meta property="og:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Video Toolkit — 9 Free Video Tools That Never Upload Your Files">
+    <meta name="twitter:description" content="Compress, trim, convert, mute, merge and rotate videos in your browser. Free, no signup, no watermark, and your files never leave your device.">
+    <meta name="twitter:image" content="https://samadrehman.github.io/Convertany/og-image.png">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+
     <!-- FFmpeg engine is vendored locally: the worker cannot be loaded cross-origin from a CDN -->
     <script src="vendor/ffmpeg.js"></script>
     <script src="vendor/util.js"></script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://samadrehman.github.io/Convertany/#website",
+                    "url": "https://samadrehman.github.io/Convertany/",
+                    "name": "Video Toolkit",
+                    "description": "Compress, trim, convert, mute, merge and rotate videos in your browser. Free, no signup, no watermark, and your files never leave your device.",
+                    "inLanguage": "en"
+                },
+                {
+                    "@type": "WebApplication",
+                    "name": "Video Toolkit",
+                    "url": "https://samadrehman.github.io/Convertany/",
+                    "applicationCategory": "MultimediaApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "browserRequirements": "Requires JavaScript and WebAssembly",
+                    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                    "author": { "@type": "Person", "name": "Samad Ur Rehman", "email": "samadrehman550@gmail.com" }
+                }
+            ]
+        }
+    </script>
 </head>
-<body>
+<body data-tool="">
     <div class="container">
+        <nav class="site-nav">
+            <a href="">All tools</a>
+            <a href="privacy/">Privacy</a>
+        </nav>
+
         <header>
-            <h1>🎬 Video Toolkit</h1>
-            <p class="subtitle">All processing happens in your browser — nothing is uploaded to a server</p>
+            <h1>Free Video Tools That Never Upload Your Files</h1>
+            <p class="subtitle">Nine everyday video tools that run entirely inside your browser tab. No account, no watermark, no server — your files stay on your device.</p>
         </header>
 
         <!-- Fatal error: lives outside #mainContent so it is visible during startup -->
@@ -35,55 +88,47 @@
                 <button class="tool-card" data-tool="compress">
                     <div class="icon">📦</div>
                     <h3>Compress Video</h3>
-                    <p>Reduce file size for sharing</p>
+                    <p>Reduce file size for WhatsApp, Instagram and email.</p>
                 </button>
-
                 <button class="tool-card" data-tool="mp3">
                     <div class="icon">🎵</div>
                     <h3>MP4 to MP3</h3>
-                    <p>Extract audio from video</p>
+                    <p>Extract the audio track from any video.</p>
                 </button>
-
                 <button class="tool-card" data-tool="trim">
                     <div class="icon">✂️</div>
                     <h3>Trim Video</h3>
-                    <p>Cut specific segments</p>
+                    <p>Cut the section you need, keep the quality.</p>
                 </button>
-
                 <button class="tool-card" data-tool="mute">
                     <div class="icon">🔇</div>
                     <h3>Mute Video</h3>
-                    <p>Remove audio track</p>
+                    <p>Remove the audio track, keep the picture.</p>
                 </button>
-
                 <button class="tool-card" data-tool="convert">
                     <div class="icon">🔄</div>
                     <h3>Convert Format</h3>
-                    <p>MOV, WebM, MP4 conversion</p>
+                    <p>MP4, MOV and WebM conversion.</p>
                 </button>
-
                 <button class="tool-card" data-tool="gif">
                     <div class="icon">🎞️</div>
                     <h3>Video to GIF</h3>
-                    <p>Create animated GIFs</p>
+                    <p>Create a looping GIF from a clip.</p>
                 </button>
-
                 <button class="tool-card" data-tool="merge">
                     <div class="icon">🔗</div>
                     <h3>Merge Videos</h3>
-                    <p>Join multiple videos</p>
+                    <p>Join two clips into one file.</p>
                 </button>
-
                 <button class="tool-card" data-tool="rotate">
                     <div class="icon">🔃</div>
                     <h3>Rotate Video</h3>
-                    <p>Fix orientation</p>
+                    <p>Fix a video that was filmed sideways.</p>
                 </button>
-
                 <button class="tool-card" data-tool="addaudio">
                     <div class="icon">🎶</div>
                     <h3>Add Audio</h3>
-                    <p>Add music to video</p>
+                    <p>Add music or a voice-over to a video.</p>
                 </button>
             </div>
 
@@ -138,6 +183,68 @@
                 </div>
             </div>
         </div>
+
+        <article class="page-content">
+            <h2>Nine tools, one page, zero uploads</h2>
+            <p>Every tool below runs the same way: your browser reads the file from disk, processes it locally with FFmpeg compiled to WebAssembly, and hands you a download link. Nothing is sent anywhere, so there is no upload step, no storage bill and no queue.</p>
+            <p>That also means it is genuinely free — there is no server to pay for, no account to create and no watermark to upsell you out of.</p>
+
+            <h2>How it works</h2>
+            <ol class="steps">
+                <li><strong>Pick a tool</strong> — each one is a separate page with its own instructions.</li>
+                <li><strong>Select your file</strong> — it is opened locally by the browser.</li>
+                <li><strong>Download the result</strong> — processing finishes in the tab, and the file saves straight to your device.</li>
+            </ol>
+
+            <h2>Why browser-based</h2>
+            <ul>
+                <li><strong>Privacy by architecture.</strong> There is no backend, so there is nothing to breach, log or retain.</li>
+                <li><strong>No watermark and no limits.</strong> Free means free here, not "free until you want the clean file".</li>
+                <li><strong>Works offline.</strong> The engine is stored on this site, so after the first visit the tools keep working without a connection.</li>
+                <li><strong>No install.</strong> No desktop app, no extension, no signup.</li>
+            </ul>
+
+            <h2>Good to know</h2>
+            <ul>
+                <li>The engine is about 32 MB and loads once per browser. Expect a short wait the first time.</li>
+                <li>Processing speed depends on your device, not your connection.</li>
+                <li>Very large files can hit browser memory limits, especially on mobile.</li>
+            </ul>
+
+            <h2>Questions</h2>
+            <div class="faq-item">
+                <h3>Is everything really free?</h3>
+                <p>Yes. Every tool, every quality level, no watermark, no account and no payment.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Are my files uploaded?</h3>
+                <p>No. There is no server component. The page downloads the engine once, then works entirely on your machine.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Do the output files have a watermark?</h3>
+                <p>No. Output is byte-for-byte your content, re-encoded only where the operation requires it.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Why is the first load slow?</h3>
+                <p>The browser downloads and compiles a 32 MB WebAssembly build of FFmpeg. It is cached afterwards, so later visits are fast.</p>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="${base}compress-video/">Compress Video</a>
+                <a href="${base}mp4-to-mp3/">MP4 to MP3</a>
+                <a href="${base}trim-video/">Trim Video</a>
+                <a href="${base}mute-video/">Mute Video</a>
+                <a href="${base}convert-video/">Convert Format</a>
+                <a href="${base}video-to-gif/">Video to GIF</a>
+                <a href="${base}merge-videos/">Merge Videos</a>
+                <a href="${base}rotate-video/">Rotate Video</a>
+                <a href="${base}add-audio/">Add Audio</a>
+            </div>
+            <p>Built by Samad Ur Rehman · <a href="mailto:samadrehman550@gmail.com">samadrehman550@gmail.com</a></p>
+            <p>100% free. No watermark, no signup, no upload — every file is processed in your browser.</p>
+        </footer>
     </div>
 
     <script src="app.js"></script>
