@@ -294,9 +294,34 @@ HOME = dict(
 PRIVACY = dict(
     slug="privacy",
     title="Privacy Policy — Video Toolkit",
-    desc="Video Toolkit processes every file inside your browser. Nothing is uploaded, stored or shared. No accounts, no cookies, no tracking.",
+    desc="Video Toolkit processes every file inside your browser — nothing you open is ever uploaded. No accounts. Here is exactly what is and is not collected.",
     h1="Privacy Policy",
 )
+
+# --------------------------------------------------------------------------
+# Analytics (Google Tag Manager)
+# --------------------------------------------------------------------------
+
+GTM_ID = "GTM-KQR4F8R4"
+
+GTM_HEAD = """    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','""" + GTM_ID + """');</script>
+    <!-- End Google Tag Manager -->
+    <!-- gtag shim so GA4 config tags and custom events can be pushed from this page -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>"""
+
+GTM_BODY = """    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=""" + GTM_ID + """"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->"""
 
 # --------------------------------------------------------------------------
 # Template
@@ -338,8 +363,11 @@ PAGE = Template(r"""<!DOCTYPE html>
     <script type="application/ld+json">
 $schema
     </script>
+
+$gtm_head
 </head>
 <body$body_attrs>
+$gtm_body
     <div class="container">
         <nav class="site-nav">
             <a href="${base}">All tools</a>
@@ -616,12 +644,15 @@ def content_privacy():
     return f'''        <article class="page-content">
             <h2>The short version</h2>
             <p>This site does not collect, store or transmit your files. There is no account system, no database and no server-side processing. Every video and audio file you open is read by your own browser and processed on your own device.</p>
+            <p>We do use Google Analytics to count visits and see which tools are used. That measures the pages you load, not your media — your videos never leave your device.</p>
 
             <h2>What happens to your files</h2>
             <p>When you select a file, the browser reads it from your disk into memory. FFmpeg, compiled to WebAssembly, processes it inside the tab, and the result is offered back to you as a download. At no point is the file sent over the network. Closing or reloading the tab discards everything.</p>
 
-            <h2>Cookies and tracking</h2>
-            <p>This site currently sets no cookies and runs no analytics or advertising scripts. The engine is served from this same domain rather than a third-party CDN, so loading a page makes no third-party requests.</p>
+            <h2>Cookies and analytics</h2>
+            <p>This site uses Google Tag Manager to load Google Analytics. Google Analytics sets cookies and collects standard usage data such as pages viewed, approximate location (derived from IP address), browser and device type, and referring site. We use this only to understand which tools are useful and to improve the site. We do not sell it or use it for advertising.</p>
+            <p>No file you process is ever included in that data. If you prefer not to be measured, block third-party scripts, use a browser that blocks tracking by default, or install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Analytics opt-out add-on</a>. The tools keep working exactly the same either way.</p>
+            <p>Apart from Google Analytics, the engine is served from this same domain rather than a third-party CDN, so no other third-party requests are made.</p>
 
             <h2>Hosting</h2>
             <p>The site is served as static files by GitHub Pages. As with any web host, GitHub's servers see the usual request metadata (IP address, browser type) when you load a page. That is ordinary web server logging and is outside this project's control.</p>
@@ -650,6 +681,7 @@ def page(title, desc, canonical, base, body_attrs, h1, lede, content, schema):
         body_attrs=body_attrs, h1=h1, lede=lede, content=content,
         schema=schema, tool_cards=tool_cards(), footer_links=footer_links(),
         author=AUTHOR, email=EMAIL, brand=BRAND, site=SITE,
+        gtm_head=GTM_HEAD, gtm_body=GTM_BODY,
     )
 
 
@@ -683,7 +715,7 @@ def main():
     # Privacy (static content only — no engine, no app shell)
     priv = page(
         PRIVACY["title"], PRIVACY["desc"], SITE + "privacy/", "../", "",
-        PRIVACY["h1"], "No accounts, no cookies, no tracking — and your files never leave your device.",
+        PRIVACY["h1"], "No accounts, no upload — and your files never leave your device.",
         content_privacy(), schema_home(),
     )
     write("privacy/index.html", strip_app(priv))
